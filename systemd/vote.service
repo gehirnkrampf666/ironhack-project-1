@@ -1,0 +1,27 @@
+[Unit]
+Description=Voting App - vote (Python/Flask)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vote
+Group=vote
+WorkingDirectory=/opt/vote
+
+# Umgebungsvariablen (__DATA_IP__ ersetzt deploy.sh)
+Environment=REDIS_HOST=__DATA_IP__
+Environment=REDIS_PORT=6379
+
+# Start aus dem Virtual Environment mit gunicorn
+ExecStart=/opt/vote/venv/bin/gunicorn app:app --bind 0.0.0.0:80 --workers 4
+
+# Port 80 ohne root: nur diese eine Capability
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Voting App - result (Node.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=result
+Group=result
+WorkingDirectory=/opt/result
+
+# Umgebungsvariablen (__DATA_IP__ ersetzt deploy.sh)
+Environment=PORT=8080
+Environment=PG_HOST=__DATA_IP__
+Environment=PG_PORT=5432
+Environment=PG_USER=postgres
+Environment=PG_PASSWORD=postgres
+Environment=PG_DATABASE=postgres
+
+ExecStart=/usr/bin/node /opt/result/server.js
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

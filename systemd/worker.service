@@ -1,0 +1,25 @@
+[Unit]
+Description=Voting App - worker (.NET)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=worker
+Group=worker
+WorkingDirectory=/opt/worker
+
+# Umgebungsvariablen (__DATA_IP__ ersetzt deploy.sh)
+Environment=REDIS_HOST=__DATA_IP__
+Environment=DB_HOST=__DATA_IP__
+Environment=DB_USERNAME=postgres
+Environment=DB_PASSWORD=postgres
+Environment=DB_NAME=postgres
+
+ExecStart=/usr/bin/dotnet /opt/worker/Worker.dll
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
